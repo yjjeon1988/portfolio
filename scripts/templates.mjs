@@ -12,6 +12,7 @@ export function pageShell({ title, description, base, bodyHtml }) {
 </head>
 <body>
 ${bodyHtml}
+<script src="${base}assets/interactive.js" defer></script>
 </body>
 </html>
 `;
