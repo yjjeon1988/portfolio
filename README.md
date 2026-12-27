@@ -7,20 +7,28 @@ GitHub Pages로 호스팅되는 완전 정적 사이트예요.
 https://yjjeon1988.github.io/portfolio/
 
 ## 🛠 구조
+제품이 13개로 늘면서 한 페이지에 다 몰아넣기엔 스크롤이 너무 길어져서, 메뉴(목록) + 제품별 상세 페이지로 나눴어요. 직접 짠 빌드 스크립트가 `index.html`과 `products/*.html`을 생성해요.
 ```
-index.html   # 페이지 전체 (헤더, 좌측 목록, 제품 13개, 스타일, 스크립트까지 한 파일 안에 있어요)
-shots/       # 실제 화면 캡처 이미지 (index.html에서 상대경로로 참조)
+scripts/data.mjs        # 제품 데이터 + 화면 생성 함수 — 수정은 여기서만 해요
+scripts/templates.mjs   # 페이지 템플릿 (헤더·사이드바·메뉴 카드·이전/다음 등)
+scripts/build.mjs       # 빌드 스크립트 — 위 둘을 조합해 index.html / products/*.html을 생성
+assets/style.css        # 디자인 (모든 페이지 공용)
+shots/                  # 실제 화면 캡처 이미지
+index.html              # 빌드 결과물 — 직접 수정하지 마세요
+products/*.html         # 빌드 결과물 — 직접 수정하지 마세요
 ```
-빌드 과정이 없는 순수 정적 사이트예요. 로컬에서 `index.html`을 브라우저로 열면 바로 미리보기됩니다.
+`index.html`/`products/*.html`은 `npm run build`가 매번 새로 덮어써요. 로컬에서 미리 보려면 빌드 후 `index.html`을 브라우저로 열면 돼요.
 
 ## ✍️ 제품 추가/수정 방법
-`index.html` 안의 `var registry = [...]` 배열에 제품 하나당 객체 하나가 들어 있어요. 항목을 복사해서 `id / name / title / sub / stack / howto`를 수정하면 돼요.
-- `kind: "shots"` — 실제 화면 스크린샷을 슬라이드로 보여줘요 (`shots/` 폴더에 이미지 추가 필요)
+`scripts/data.mjs`의 `registry` 배열에 제품 하나당 객체 하나가 들어 있어요. 항목을 복사해서 `id / name / title / sub / stack / howto`를 수정하면 돼요.
+- `kind: "shots"` — 실제 화면 스크린샷을 갤러리로 보여줘요 (`shots/` 폴더에 이미지 추가 필요, `atsShots` 배열도 같이 수정)
+- `kind: "shot1"` — 스크린샷 한 장만 보여줘요 (`src` / `cap` 필드)
 - `kind: "html"` — 가짜 대시보드 화면을 코드로 그려요 (`screenXxx()` 함수 참고)
 - `kind: "slack"` — 실제 사내 Slack 알림 포맷을 재현해요 (`slackReal()` 참고)
 
 수정 후:
 ```bash
+npm run build
 git add .
 git commit -m "feat: 설명"
 git push

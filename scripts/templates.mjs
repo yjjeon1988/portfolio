@@ -1,0 +1,97 @@
+import { esc, chrome, atsShots, registry } from './data.mjs';
+
+export function pageShell({ title, description, base, bodyHtml }) {
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="${esc(description)}">
+<title>${esc(title)}</title>
+<link rel="stylesheet" href="${base}assets/style.css">
+</head>
+<body>
+${bodyHtml}
+</body>
+</html>
+`;
+}
+
+export function siteHeader(base) {
+  return `<header class="site">
+  <div class="wrap">
+    <a class="brand" href="${base}index.html">전영재 <span class="dim">/ AX 포트폴리오</span></a>
+  </div>
+</header>`;
+}
+
+export function sideNav(activeId, base) {
+  const links = registry.map((f) =>
+    `<a href="${base}products/${f.id}.html" data-id="p${f.id}"${f.id === activeId ? ' class="active"' : ''}><span class="mono">${f.id}</span>${esc(f.name)}</a>`
+  ).join('');
+  return `<nav class="side-nav" aria-label="제품 목록">${links}</nav>`;
+}
+
+export function siteFooter() {
+  return `<footer class="site" id="contact">
+    <div class="row">
+      <div class="links">
+        <a href="https://recruit-yjcompany.vercel.app" target="_blank" rel="noopener">업무 허브 데모 ↗</a>
+        <a href="https://github.com/yjjeon1988" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="mailto:keikenchi@naver.com">keikenchi@naver.com</a>
+      </div>
+      <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);">전영재 · People Operations</div>
+    </div>
+    <p class="fine">채용 ATS·도서봇 화면은 실제 제품의 데모/운영 화면(가상 데이터로 시딩됨)을 그대로 캡처한 거예요. 그 외 화면은 실제 소스 코드의 레이아웃·색상·용어를 그대로 재현하되 가상의 이름·수치로 다시 구성했고, 실제 회사 데이터를 포함하지 않아요.</p>
+  </footer>`;
+}
+
+export function renderDetailBody(f, base) {
+  let body = '';
+  if (f.kind === 'shots') {
+    body = '<div class="shots">' + atsShots.map((s) =>
+      `<div><div class="shot-frame"><img src="${esc(base + s.src)}" alt="${esc(s.cap.replace(/<[^>]+>/g, ''))}" loading="lazy"></div><div class="shot-cap">${s.cap}</div></div>`
+    ).join('') + '</div>';
+  } else if (f.kind === 'shot1') {
+    body = `<div class="shot-frame"><img src="${esc(base + f.src)}" alt="${esc(f.cap)}" loading="lazy"></div><div class="shot-cap">${esc(f.cap)}</div>`;
+  } else if (f.kind === 'html') {
+    body = '<div class="shot-frame">' + chrome('app.company.internal/' + f.id) + f.build() + '</div>';
+  } else if (f.kind === 'slack') {
+    body = '<div style="max-width:480px;">' + f.slack() + '</div>';
+  }
+  return `<div class="feature" id="p${f.id}">` +
+    `<div class="f-eyebrow"><span class="mono">${f.id} · ${esc(f.name)}</span>` +
+    (f.group ? `<span class="grp">${esc(f.group)}</span>` : '') +
+    (f.real ? '<span class="real">실제 화면/실제 포맷</span>' : '') +
+    (f.ai ? '<span class="ai">CLAUDE API</span>' : '') +
+    '</div>' +
+    `<h3 class="f-title">${esc(f.title)}</h3>` +
+    `<p class="f-sub">${esc(f.sub)}</p>` +
+    `<div class="stack-tags">${f.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` +
+    body +
+    `<div class="howto"><div class="howto-label">사용 방법</div><ol>${f.howto.map((h, i) => `<li><span class="num">${i + 1}</span>${h}</li>`).join('')}</ol></div>` +
+    '</div>';
+}
+
+export function pager(index) {
+  const prev = registry[index - 1];
+  const next = registry[index + 1];
+  return `<div class="pager">` +
+    (prev ? `<a class="pager-link prev" href="${prev.id}.html">← ${prev.id} · ${esc(prev.name)}</a>` : '<span></span>') +
+    `<a class="pager-link all" href="../index.html#menu">전체 목록</a>` +
+    (next ? `<a class="pager-link next" href="${next.id}.html">${next.id} · ${esc(next.name)} →</a>` : '<span></span>') +
+    `</div>`;
+}
+
+export function renderMenuItem(f) {
+  return `<a class="menu-item" href="products/${f.id}.html">
+    <div class="f-eyebrow"><span class="mono">${f.id} · ${esc(f.name)}</span>` +
+    (f.group ? `<span class="grp">${esc(f.group)}</span>` : '') +
+    (f.real ? '<span class="real">실제 화면/실제 포맷</span>' : '') +
+    (f.ai ? '<span class="ai">CLAUDE API</span>' : '') +
+    `</div>
+    <h3 class="menu-item-title">${esc(f.title)}</h3>
+    <p class="menu-item-sub">${esc(f.sub)}</p>
+    <span class="menu-item-arrow">자세히 보기 →</span>
+  </a>`;
+}
