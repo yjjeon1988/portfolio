@@ -265,6 +265,29 @@
   .slk-real-react { display: flex; gap: 6px; margin-top: 10px; }
   .slk-real-react span { font-size: 0.74rem; background: #f0f0f0; border-radius: 999px; padding: 3px 9px; border: 1px solid #e5e5e5; }
 
+  /* ---- 스레드형 슬랙 상호작용 ---- */
+  .slk-thread { padding: 4px 0; }
+  .slk-msg { display: flex; gap: 10px; padding: 10px 16px; }
+  .slk-msg + .slk-msg { border-top: 1px solid #f3f4f6; }
+  .slk-av { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 0.72rem; margin-top: 2px; }
+  .slk-msg-body { flex: 1; min-width: 0; }
+  .slk-who { font-weight: 700; font-size: 0.82rem; color: #1D1C1D; }
+  .slk-who .slk-time { font-weight: 400; color: #9ca3af; font-size: 0.68rem; margin-left: 6px; }
+  .slk-text { font-size: 0.82rem; color: #1D1C1D; margin-top: 2px; line-height: 1.55; }
+  .slk-choices { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .slk-choice-btn { font-size: 0.78rem; border: 1px solid #d1d5db; border-radius: 6px; padding: 5px 12px; background: #fff; color: #1264a3; cursor: pointer; font-family: inherit; }
+  .slk-choice-btn:hover { background: #f8f8f8; }
+  .slk-choices.picked .slk-choice-btn { pointer-events: none; }
+  .slk-choices.picked .slk-choice-btn:not(.chosen) { opacity: 0.4; }
+  .slk-choices.picked .slk-choice-btn.chosen { background: #e8f5f0; border-color: #007a5a; color: #007a5a; font-weight: 700; }
+  .slk-action-btn { display: inline-block; font-size: 0.82rem; border: none; border-radius: 6px; padding: 7px 14px; background: #007a5a; color: #fff; font-weight: 700; cursor: pointer; margin-top: 10px; font-family: inherit; }
+  .slk-action-btn:hover:not(:disabled) { background: #148567; }
+  .slk-action-btn:disabled { background: #e5e7eb; color: #9ca3af; cursor: default; }
+  .slk-reveal-row { padding: 10px 16px; border-top: 1px solid #f3f4f6; }
+  .slk-reveal-btn { font-size: 0.78rem; color: #1264a3; background: none; border: none; cursor: pointer; font-weight: 600; padding: 0; font-family: inherit; }
+  .slk-reveal-btn:hover:not(:disabled) { text-decoration: underline; }
+  .slk-reveal-btn:disabled { color: #9ca3af; cursor: default; text-decoration: none; }
+
   .philosophy p { font-size: 1.05rem; max-width: 66ch; color: var(--ink); }
   .philosophy p + p { margin-top: 1.1em; }
 

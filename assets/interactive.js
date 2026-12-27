@@ -40,6 +40,29 @@
     toggle.classList.toggle('open', !target.hidden);
   }
 
+  function handleReveal(btn) {
+    var group = btn.getAttribute('data-reveal');
+    var scope = scopeOf(btn);
+    var items = scope.querySelectorAll('[data-revealitem="' + group + '"]');
+    var next = null;
+    items.forEach(function (item) { if (!next && item.hidden) next = item; });
+    if (next) next.hidden = false;
+    var remaining = 0;
+    items.forEach(function (item) { if (item.hidden) remaining++; });
+
+    var choices = btn.closest('.slk-choices');
+    if (choices) { choices.classList.add('picked'); btn.classList.add('chosen'); }
+
+    if (remaining === 0) {
+      var doneLabel = btn.getAttribute('data-reveal-done');
+      if (doneLabel) btn.textContent = doneLabel;
+      btn.disabled = true;
+    } else if (!choices) {
+      var stepLabel = btn.getAttribute('data-reveal-label');
+      if (stepLabel) btn.textContent = stepLabel;
+    }
+  }
+
   document.addEventListener('click', function (e) {
     var tab = e.target.closest('[data-tab]');
     if (tab) { handleTab(tab); return; }
@@ -47,6 +70,8 @@
     if (filterBtn) { handleFilter(filterBtn); return; }
     var disc = e.target.closest('[data-disclosure]');
     if (disc) { handleDisclosure(disc); return; }
+    var reveal = e.target.closest('[data-reveal]');
+    if (reveal) { handleReveal(reveal); return; }
   });
 
   document.addEventListener('input', function (e) {

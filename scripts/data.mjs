@@ -447,12 +447,8 @@
       '</div></div>';
   }
 
-  export function slackReal(channel, title, barColor, lines, reactions) {
-    return '<div class="slk-card-real"><div class="slk-real-top">💬 ' + esc(channel) + '</div><div class="slk-real-body">' +
-      '<div class="slk-real-title">' + title + '</div>' +
-      '<div class="slk-real-bar" style="border-color:' + barColor + '">' + lines + '</div>' +
-      (reactions ? '<div class="slk-real-react">' + reactions.map(function(r){return '<span>'+r+'</span>';}).join('') + '</div>' : '') +
-      '</div></div>';
+  export function slackMsg(who, avatarBg, avatarText, time, bodyHtml) {
+    return '<div class="slk-msg"><div class="slk-av" style="background:' + avatarBg + '">' + esc(avatarText) + '</div><div class="slk-msg-body"><div class="slk-who">' + esc(who) + '<span class="slk-time">' + esc(time) + '</span></div><div class="slk-text">' + bodyHtml + '</div></div></div>';
   }
 
   export var registry = [
@@ -496,11 +492,28 @@
       howto: ["Slack에서 결재봇을 부르고 문서 유형을 골라요","거래처·금액을 입력하면 초안이 바로 만들어져요","상신하면 결재 라인으로 자동 전달돼요"],
       kind: "slack",
       slack: function () {
-        return slackReal("#결재봇", "📝 지출결의 초안 완성 (교육훈련비)", "#2F7A7A",
-          '<div class="slk-real-ctx">👤 <b>오지안</b> · 방금</div>' +
-          '<div class="slk-real-sec">거래처 ㈜러닝랩 · 480,000원</div>' +
-          '<div class="slk-real-ctx">계정과목 <b>교육훈련비</b> · 첨부 1건</div>',
-          ["👀 1","✅ 상신 완료"]);
+        var botAv = "#4A154B";
+        var step1 = slackMsg("결재봇", botAv, "봇", "오후 2:14", "지출결의서요! 거래처와 금액을 알려주세요") +
+          slackMsg("오지안", "#2f6ad6", "오", "오후 2:15", "㈜러닝랩, 480,000원, 교육훈련비") +
+          slackMsg("결재봇", botAv, "봇", "오후 2:15",
+            '<div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;">' +
+              '<div class="slk-real-sec">📝 지출결의 초안 완성</div>' +
+              '<div class="slk-real-ctx">거래처 <b>㈜러닝랩</b> · <b>480,000원</b></div>' +
+              '<div class="slk-real-ctx">계정과목 <b>교육훈련비</b> · 첨부 1건</div>' +
+            '</div>' +
+            '<button class="slk-action-btn" data-reveal="appr05" data-reveal-done="✅ 상신 완료">상신하기</button>');
+        var step2 = slackMsg("결재봇", botAv, "봇", "오후 2:16", "✅ 결재 라인으로 전달했어요 — 다음 결재자 <b>박지후</b>" +
+            '<div class="slk-real-react"><span>👀 1</span></div>');
+        var thread = slackMsg("오지안", "#2f6ad6", "오", "오후 2:14", "<b>@결재봇</b> 지출결의 만들어줘") +
+          slackMsg("결재봇", botAv, "봇", "오후 2:14", "어떤 문서를 만들까요?" +
+            '<div class="slk-choices">' +
+              '<button class="slk-choice-btn" data-reveal="appr05">지출결의서</button>' +
+              '<button class="slk-choice-btn" data-reveal="appr05">출장신청서</button>' +
+              '<button class="slk-choice-btn" data-reveal="appr05">구매품의서</button>' +
+            '</div>') +
+          '<div data-revealitem="appr05" hidden>' + step1 + '</div>' +
+          '<div data-revealitem="appr05" hidden>' + step2 + '</div>';
+        return '<div class="slk-card-real"><div class="slk-real-top">💬 #결재봇</div><div class="slk-thread">' + thread + '</div></div>';
       },
     },
     {
@@ -551,10 +564,18 @@
       howto: ["Slack에 영수증 사진을 올려요","가맹점·금액·카테고리가 자동으로 인식돼요","법인카드 시트에 월별로 자동 기록돼요"],
       kind: "slack",
       slack: function () {
-        return slackReal("#전표봇", "🧾 12/24(목) 스타모카 역삼점 법인카드 매출전표 도착", "#2F7A7A",
-          '<div class="slk-real-ctx">금액 <b>32,000원</b> · 카테고리 <b>식비</b></div>' +
-          '<div class="slk-real-ctx">시트 기록 완료 · 12월 탭</div>',
-          ["👀 1","✅ 입력 완료"]);
+        var thread = slackMsg("박지후", "#10a871", "박", "오후 12:31", "📎 영수증 사진.jpg 업로드함") +
+          '<div class="slk-reveal-row"><button class="slk-reveal-btn" data-reveal="recpt11" data-reveal-done="✔ 분석 완료">→ 분석 결과 보기</button></div>' +
+          '<div data-revealitem="recpt11" hidden>' +
+            slackMsg("전표봇", "#2F7A7A", "봇",  "오후 12:31",
+              '<div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;">' +
+                '<div class="slk-real-sec">🧾 12/24(목) 스타모카 역삼점 법인카드 매출전표 도착</div>' +
+                '<div class="slk-real-ctx">금액 <b>32,000원</b> · 카테고리 <b>식비</b></div>' +
+                '<div class="slk-real-ctx">시트 기록 완료 · 12월 탭</div>' +
+              '</div>' +
+              '<div class="slk-real-react"><span>👀 1</span><span>✅ 입력 완료</span></div>') +
+          '</div>';
+        return '<div class="slk-card-real"><div class="slk-real-top">💬 #전표봇</div><div class="slk-thread">' + thread + '</div></div>';
       },
     },
     {
@@ -573,11 +594,30 @@
       howto: ["매일 아침 전체 봇 상태를 자동으로 점검해요","이상이 생기면 즉시 경고 알림이 가요","복구되면 같은 스레드에 정상화 알림이 달려요"],
       kind: "slack",
       slack: function () {
-        return slackReal("#관제봇", "📅 12/24(목) 봇 상태 점검", "#2F7A7A",
-          '<div class="slk-real-ctx">👥 점검 대상 <b>12개 봇</b></div>' +
-          '<div class="slk-real-sec">🟢 전체 정상</div>' +
-          '<div class="slk-real-ctx">채용ATS·성과관리·HRIS·근태·결재·계약·인감·자산·주식·전표·도서·비서</div>',
-          ["✅ 점검 완료"]);
+        var daily = slackMsg("관제봇", "#2F7A7A", "봇", "오전 9:00",
+          '<div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;">' +
+            '<div class="slk-real-sec">📅 12/24(목) 봇 상태 점검</div>' +
+            '<div class="slk-real-ctx">👥 점검 대상 <b>12개 봇</b></div>' +
+            '<div class="slk-real-sec">🟢 전체 정상</div>' +
+            '<div class="slk-real-ctx">채용ATS·성과관리·HRIS·근태·결재·계약·인감·자산·주식·전표·도서·비서</div>' +
+          '</div>' +
+          '<div class="slk-real-react"><span>✅ 점검 완료</span></div>');
+        var incident = '<div data-revealitem="mon13" hidden>' +
+          slackMsg("관제봇", "#b91c1c", "봇", "오후 2:02",
+            '<div class="slk-real-bar" style="border-color:#dc2626;margin-top:4px;background:#fef2f2;">' +
+              '<div class="slk-real-sec" style="color:#b91c1c;">🔴 결재봇 응답 없음</div>' +
+              '<div class="slk-real-ctx">3회 재시도 실패 · 담당자에게 즉시 알림 전송</div>' +
+            '</div>') +
+          slackMsg("관제봇", "#15803d", "봇", "오후 2:06",
+            '<div class="slk-real-bar" style="border-color:#16a34a;margin-top:4px;background:#f0fdf4;">' +
+              '<div class="slk-real-sec" style="color:#15803d;">🟢 결재봇 정상화 확인</div>' +
+              '<div class="slk-real-ctx">자동 재시작 성공 · 같은 스레드에 이어서 기록돼요</div>' +
+            '</div>') +
+        '</div>';
+        var thread = daily +
+          '<div class="slk-reveal-row"><button class="slk-reveal-btn" data-reveal="mon13" data-reveal-done="시나리오 확인 완료 ✓">⚠ 만약 장애가 발생하면? →</button></div>' +
+          incident;
+        return '<div class="slk-card-real"><div class="slk-real-top">💬 #관제봇</div><div class="slk-thread">' + thread + '</div></div>';
       },
     },
   ];
