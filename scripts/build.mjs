@@ -1,8 +1,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { registry } from './data.mjs';
-import { pageShell, siteHeader, sideNav, siteFooter, renderDetailBody, renderMenuItem, pager } from './templates.mjs';
-
+import { pageShell, siteHeader, sideNav, siteFooter, renderDetailBody, renderMenuItem, pager, drawerShell } from './templates.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
 const DESC = 'People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만든 전영재의 AX 포트폴리오 — 사내 배포 13개 제품.';
@@ -37,11 +36,13 @@ ${registry.map(renderMenuItem).join('\n')}
 
   ${siteFooter()}
 </main>
+${drawerShell()}
+<script src="assets/drawer.js" defer></script>
 `;
 
 write(`${ROOT}/index.html`, pageShell({ title: 'AX 포트폴리오', description: DESC, base: '', bodyHtml: indexBody }));
 
-// ---- products/{id}.html (상세 화면) ----
+// ---- products/{id}.html (독립 상세 페이지 — 직접 링크·공유·JS 없을 때 대비) ----
 mkdirSync(`${ROOT}/products`, { recursive: true });
 
 registry.forEach((f, i) => {
@@ -62,4 +63,12 @@ ${sideNav(f.id, '../')}
   }));
 });
 
-console.log(`\n총 ${registry.length}개 제품 페이지 + index.html 생성 완료`);
+// ---- fragments/{id}.html (index.html의 우측 드로우가 fetch해서 끼워넣는 조각) ----
+mkdirSync(`${ROOT}/fragments`, { recursive: true });
+
+registry.forEach((f, i) => {
+  const fragment = renderDetailBody(f, '') + pager(i, { linkBase: 'products/', allHref: 'index.html#menu' });
+  write(`${ROOT}/fragments/${f.id}.html`, fragment);
+});
+
+console.log(`\n총 ${registry.length}개 제품 페이지(+fragment) + index.html 생성 완료`);

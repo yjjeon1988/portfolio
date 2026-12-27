@@ -73,18 +73,18 @@ export function renderDetailBody(f, base) {
     '</div>';
 }
 
-export function pager(index) {
+export function pager(index, { linkBase = '', allHref = '../index.html#menu' } = {}) {
   const prev = registry[index - 1];
   const next = registry[index + 1];
   return `<div class="pager">` +
-    (prev ? `<a class="pager-link prev" href="${prev.id}.html">← ${prev.id} · ${esc(prev.name)}</a>` : '<span></span>') +
-    `<a class="pager-link all" href="../index.html#menu">전체 목록</a>` +
-    (next ? `<a class="pager-link next" href="${next.id}.html">${next.id} · ${esc(next.name)} →</a>` : '<span></span>') +
+    (prev ? `<a class="pager-link prev" data-id="${prev.id}" href="${linkBase}${prev.id}.html">← ${prev.id} · ${esc(prev.name)}</a>` : '<span></span>') +
+    `<a class="pager-link all" data-action="close" href="${allHref}">전체 목록</a>` +
+    (next ? `<a class="pager-link next" data-id="${next.id}" href="${linkBase}${next.id}.html">${next.id} · ${esc(next.name)} →</a>` : '<span></span>') +
     `</div>`;
 }
 
 export function renderMenuItem(f) {
-  return `<a class="menu-item" href="products/${f.id}.html">
+  return `<a class="menu-item" data-id="${f.id}" href="products/${f.id}.html">
     <div class="f-eyebrow"><span class="mono">${f.id} · ${esc(f.name)}</span>` +
     (f.group ? `<span class="grp">${esc(f.group)}</span>` : '') +
     (f.real ? '<span class="real">실제 화면/실제 포맷</span>' : '') +
@@ -94,4 +94,12 @@ export function renderMenuItem(f) {
     <p class="menu-item-sub">${esc(f.sub)}</p>
     <span class="menu-item-arrow">자세히 보기 →</span>
   </a>`;
+}
+
+export function drawerShell() {
+  return `<div class="drawer-backdrop" id="drawer-backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="제품 상세">
+  <button class="drawer-close" id="drawer-close" type="button" aria-label="닫기">✕</button>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>`;
 }
