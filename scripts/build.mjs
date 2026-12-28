@@ -4,7 +4,7 @@ import { registry } from './data.mjs';
 import { pageShell, siteHeader, sideNav, siteFooter, renderDetailBody, renderMenuItem, pager, drawerShell } from './templates.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
-const DESC = 'People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만든 전영재의 HR x AI 아카이브 — 사내 배포 13개 제품.';
+const DESC = 'People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만든 전영재의 AX 아카이브 — 사내 배포 13개 제품.';
 
 function write(path, content) {
   writeFileSync(path, content, 'utf8');
@@ -16,7 +16,7 @@ const indexBody = `${siteHeader('')}
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">사내 배포 · 13개 제품 운영 중</div>
-    <h1 class="lede"><span class="accent">HR x AI 아카이브</span></h1>
+    <h1 class="lede"><span class="accent">AX 아카이브</span></h1>
     <p class="sub">People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만들었어요. (이름·수치는 가상데이터)</p>
     <div class="stat-row">
       <div class="stat"><span class="n mono">13</span><span class="l">운영 중 제품</span></div>
@@ -40,7 +40,7 @@ ${drawerShell()}
 <script src="assets/drawer.js" defer></script>
 `;
 
-write(`${ROOT}/index.html`, pageShell({ title: '전영재 아카이브', description: DESC, base: '', bodyHtml: indexBody }));
+write(`${ROOT}/index.html`, pageShell({ title: '전영재 AX 아카이브', description: DESC, base: '', bodyHtml: indexBody }));
 
 // ---- products/{id}.html (독립 상세 페이지 — 직접 링크·공유·JS 없을 때 대비) ----
 mkdirSync(`${ROOT}/products`, { recursive: true });
@@ -56,7 +56,7 @@ ${sideNav(f.id, '../')}
 </main>
 `;
   write(`${ROOT}/products/${f.id}.html`, pageShell({
-    title: `${f.name} — 전영재 아카이브`,
+    title: `${f.name} — 전영재 AX 아카이브`,
     description: f.sub,
     base: '../',
     bodyHtml: body,
