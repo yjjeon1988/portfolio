@@ -21,7 +21,7 @@ ${bodyHtml}
 export function siteHeader(base) {
   return `<header class="site">
   <div class="wrap">
-    <a class="brand" href="${base}index.html">전영재 <span class="dim">/ AX 포트폴리오</span></a>
+    <a class="brand" href="${base}index.html">전영재 <span class="dim">/ 아카이브</span></a>
   </div>
 </header>`;
 }
