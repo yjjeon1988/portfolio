@@ -15,9 +15,18 @@ function write(path, content) {
 const indexBody = `${siteHeader('')}
 <main class="wrap">
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="eyebrow">사내 배포 · 13개 제품 운영 중</div>
     <h1 class="lede"><span class="accent">AX 아카이브</span></h1>
     <p class="sub">People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만들었어요. (이름·수치는 가상데이터)</p>
+  </section>
+
+  <section class="reveal-block">
+    <p class="reveal-text">
+      <span class="rv-line">반복되는 업무는 시스템에 맡기고,</span>
+      <span class="rv-line">저는 판단이 필요한 곳에 집중해요.</span>
+      <span class="rv-line">HR의 AX를, 실제로 돌아가는 시스템으로 보여드릴게요.</span>
+    </p>
   </section>
 
   <section id="menu">

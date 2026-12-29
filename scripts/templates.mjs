@@ -8,12 +8,15 @@ export function pageShell({ title, description, base, bodyHtml }) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="${esc(description)}">
 <title>${esc(title)}</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="${base}assets/style.css">
 </head>
 <body>
 ${bodyHtml}
 <script src="${base}assets/interactive.js" defer></script>
 <script src="${base}assets/demo.js" defer></script>
+<script src="${base}assets/reveal.js" defer></script>
 </body>
 </html>
 `;
@@ -22,7 +25,11 @@ ${bodyHtml}
 export function siteHeader(base) {
   return `<header class="site">
   <div class="wrap">
-    <a class="brand" href="${base}index.html">전영재 <span class="dim">/ AX 아카이브</span></a>
+    <a class="brand" href="${base}index.html">전영재<span class="dim">· AX 아카이브</span></a>
+    <nav class="toc">
+      <a href="${base}index.html#menu">제품</a>
+      <a href="${base}index.html#contact">Contact</a>
+    </nav>
   </div>
 </header>`;
 }
