@@ -112,7 +112,7 @@
   .stack-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
   .stack-tags span { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--ink-muted); background: var(--paper-sunken); padding: 3px 7px; border-radius: 2px; }
 
-  .shot-frame { border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 22px 46px -22px rgba(0,0,0,0.5); border: 1px solid rgba(0,0,0,0.1); background: #fff; margin-bottom: 18px; }
+  .shot-frame { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 22px 46px -22px rgba(0,0,0,0.5); border: 1px solid rgba(0,0,0,0.1); background: #fff; margin-bottom: 18px; }
   .shots { display: grid; gap: 26px; margin-bottom: 8px; }
   .shot-cap { font-size: 0.86rem; color: var(--ink-muted); margin-top: 9px; }
   .shot-cap b { color: var(--ink); font-weight: 600; }
@@ -255,7 +255,34 @@
   .due-badge.red { background: #fee2e2; color: #b91c1c; }
 
   /* ---- real Slack-format message card ---- */
-  .slk-card-real { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .slk-card-real { position: relative; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+  /* ---- 자동 재생 데모 커서 ---- */
+  .demo-cursor {
+    position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+    background: rgba(20,20,20,0.86); box-shadow: 0 0 0 4px rgba(20,20,20,0.13), 0 2px 6px rgba(0,0,0,0.25);
+    pointer-events: none; z-index: 60; opacity: 0;
+    transition: left 0.56s cubic-bezier(0.4,0,0.2,1), top 0.56s cubic-bezier(0.4,0,0.2,1), opacity 0.2s ease;
+  }
+  .demo-cursor.active { opacity: 1; }
+  .demo-cursor.clicking { animation: demoClickPulse 0.4s ease; }
+  @keyframes demoClickPulse {
+    0% { transform: scale(1); }
+    35% { transform: scale(0.6); box-shadow: 0 0 0 11px rgba(20,20,20,0.11), 0 2px 6px rgba(0,0,0,0.25); }
+    100% { transform: scale(1); }
+  }
+  .demo-badge {
+    position: absolute; top: 9px; right: 11px; z-index: 59; pointer-events: none;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 0.04em;
+    color: rgba(30,30,30,0.6); background: rgba(255,255,255,0.9); border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 20px; padding: 3px 9px 3px 7px;
+  }
+  .demo-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: #2F7A7A; animation: demoDotPulse 1.4s ease-in-out infinite; }
+  @keyframes demoDotPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) {
+    .demo-cursor, .demo-badge { display: none !important; }
+  }
   .slk-real-top { background: #350D36; color: #fff; padding: 10px 16px; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .slk-real-body { padding: 16px 18px; }
   .slk-real-title { font-weight: 700; font-size: 0.95rem; color: #1D1C1D; margin-bottom: 10px; }

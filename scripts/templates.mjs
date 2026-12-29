@@ -13,6 +13,7 @@ export function pageShell({ title, description, base, bodyHtml }) {
 <body>
 ${bodyHtml}
 <script src="${base}assets/interactive.js" defer></script>
+<script src="${base}assets/demo.js" defer></script>
 </body>
 </html>
 `;

@@ -493,26 +493,40 @@
       kind: "slack",
       slack: function () {
         var botAv = "#4A154B";
-        var step1 = slackMsg("결재봇", botAv, "봇", "오후 2:14", "지출결의서요! 거래처와 금액을 알려주세요") +
-          slackMsg("오지안", "#2f6ad6", "오", "오후 2:15", "㈜러닝랩, 480,000원, 교육훈련비") +
-          slackMsg("결재봇", botAv, "봇", "오후 2:15",
-            '<div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;">' +
-              '<div class="slk-real-sec">📝 지출결의 초안 완성</div>' +
-              '<div class="slk-real-ctx">거래처 <b>㈜러닝랩</b> · <b>480,000원</b></div>' +
-              '<div class="slk-real-ctx">계정과목 <b>교육훈련비</b> · 첨부 1건</div>' +
-            '</div>' +
-            '<button class="slk-action-btn" data-reveal="appr05" data-reveal-done="✅ 상신 완료">상신하기</button>');
-        var step2 = slackMsg("결재봇", botAv, "봇", "오후 2:16", "✅ 결재 라인으로 전달했어요 — 다음 결재자 <b>박지후</b>" +
-            '<div class="slk-real-react"><span>👀 1</span></div>');
-        var thread = slackMsg("오지안", "#2f6ad6", "오", "오후 2:14", "<b>@결재봇</b> 지출결의 만들어줘") +
+
+        function flow(groupId, ask, replyText, draftLabel, draftLines, nextApprover) {
+          var step1 = slackMsg("결재봇", botAv, "봇", "오후 2:14", ask) +
+            slackMsg("오지안", "#2f6ad6", "오", "오후 2:15", replyText) +
+            slackMsg("결재봇", botAv, "봇", "오후 2:15",
+              '<div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;">' +
+                '<div class="slk-real-sec">📝 ' + draftLabel + ' 초안 완성</div>' +
+                draftLines.map(function (l) { return '<div class="slk-real-ctx">' + l + '</div>'; }).join('') +
+              '</div>' +
+              '<button class="slk-action-btn" data-reveal="' + groupId + '" data-reveal-done="✅ 상신 완료">상신하기</button>');
+          var step2 = slackMsg("결재봇", botAv, "봇", "오후 2:16", "✅ 결재 라인으로 전달했어요 — 다음 결재자 <b>" + nextApprover + "</b>" +
+              '<div class="slk-real-react"><span>👀 1</span></div>');
+          return '<div data-revealitem="' + groupId + '" hidden>' + step1 + '</div>' +
+                 '<div data-revealitem="' + groupId + '" hidden>' + step2 + '</div>';
+        }
+
+        var expense = flow("appr05-exp", "지출결의서요! 거래처와 금액을 알려주세요",
+          "㈜러닝랩, 480,000원, 교육훈련비", "지출결의",
+          ["거래처 <b>㈜러닝랩</b> · <b>480,000원</b>", "계정과목 <b>교육훈련비</b> · 첨부 1건"], "박지후");
+        var trip = flow("appr05-trip", "출장신청서요! 출장지·기간·예상 경비를 알려주세요",
+          "부산, 2박3일, 고객사 미팅, 850,000원", "출장신청",
+          ["출장지 <b>부산</b> · 2박3일", "목적 <b>고객사 미팅</b> · 예상 경비 <b>850,000원</b>"], "박지후");
+        var purchase = flow("appr05-purchase", "구매품의서요! 품목과 예상 금액을 알려주세요",
+          "모니터 2대, 디자인팀 비품, 840,000원", "구매품의",
+          ["품목 <b>모니터 2대</b> · <b>840,000원</b>", "신청부서 <b>디자인팀</b> · 첨부 1건"], "박지후");
+
+        var thread = slackMsg("오지안", "#2f6ad6", "오", "오후 2:14", "<b>@결재봇</b> 결재 문서 만들어줘") +
           slackMsg("결재봇", botAv, "봇", "오후 2:14", "어떤 문서를 만들까요?" +
             '<div class="slk-choices">' +
-              '<button class="slk-choice-btn" data-reveal="appr05">지출결의서</button>' +
-              '<button class="slk-choice-btn" data-reveal="appr05">출장신청서</button>' +
-              '<button class="slk-choice-btn" data-reveal="appr05">구매품의서</button>' +
+              '<button class="slk-choice-btn" data-reveal="appr05-exp">지출결의서</button>' +
+              '<button class="slk-choice-btn" data-reveal="appr05-trip">출장신청서</button>' +
+              '<button class="slk-choice-btn" data-reveal="appr05-purchase">구매품의서</button>' +
             '</div>') +
-          '<div data-revealitem="appr05" hidden>' + step1 + '</div>' +
-          '<div data-revealitem="appr05" hidden>' + step2 + '</div>';
+          expense + trip + purchase;
         return '<div class="slk-card-real"><div class="slk-real-top">💬 #결재봇</div><div class="slk-thread">' + thread + '</div></div>';
       },
     },
