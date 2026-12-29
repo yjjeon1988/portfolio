@@ -10,8 +10,13 @@
       { sel: '[data-tabgroup="perf-view"][data-tab="checkin"]', wait: 1600 }
     ],
     '03': [
-      { sel: '[data-tabgroup="hris"][data-tab="info"]', wait: 1400 },
-      { sel: '[data-tabgroup="hris"][data-tab="trend"]', wait: 1400 },
+      { sel: '[data-tabgroup="hris"][data-tab="info"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="trend"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="hire"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="org-in"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="org-out"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="org-sec"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="ir"]', wait: 1300 },
       { sel: '[data-tabgroup="hris"][data-tab="comp"]', wait: 1600 }
     ],
     '04': [
@@ -30,6 +35,7 @@
     '06': [
       { sel: '[data-tabgroup="contract"][data-tab="partner"]', wait: 1400 },
       { sel: '[data-tabgroup="contract"][data-tab="template"]', wait: 1400 },
+      { sel: '[data-tabgroup="contract"][data-tab="notif"]', wait: 1400 },
       { sel: '[data-tabgroup="contract"][data-tab="review"]', wait: 1600 }
     ],
     '07': [
@@ -38,8 +44,10 @@
       { sel: '[data-filtergroup="seal-doc"][data-filter="all"]', wait: 1600 }
     ],
     '08': [
-      { sel: '[data-filtergroup="asset-status"][data-filter="사용중"]', wait: 1400 },
-      { sel: '[data-filtergroup="asset-status"][data-filter="노후"]', wait: 1400 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="사용중"]', wait: 1300 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="여분"]', wait: 1300 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="매각·폐기"]', wait: 1300 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="노후"]', wait: 1300 },
       { sel: '[data-filtergroup="asset-status"][data-filter="all"]', wait: 1600 }
     ],
     '10': [
@@ -50,10 +58,19 @@
       { sel: '[data-reveal="recpt11"]', wait: 2400 }
     ],
     '12': [
-      { sel: '[data-tabgroup="stock"][data-tab="shareholders"]', wait: 1400 },
-      { sel: '[data-tabgroup="stock"][data-tab="simulator"]', wait: 1200 },
-      { sel: '[data-sim-field="invest"]', type: 'value', value: '90', wait: 1600 },
-      { sel: '[data-tabgroup="stock"][data-tab="legal"]', wait: 1600 }
+      { sel: '[data-tabgroup="stock"][data-tab="shareholders"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="capital"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="funding"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="options"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="governance"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="ledger"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="trades"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="simulator"]', wait: 1000 },
+      { sel: '[data-sim-field="invest"]', type: 'value', value: '90', wait: 1500 },
+      { sel: '[data-tabgroup="stock"][data-tab="legal"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock-qa"][data-tab="preemptive"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock-qa"][data-tab="board"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock-qa"][data-tab="drag"]', wait: 1600 }
     ],
     '13': [
       { sel: '[data-reveal="mon13"]', wait: 1700 },

@@ -257,18 +257,21 @@
   /* ---- real Slack-format message card ---- */
   .slk-card-real { position: relative; background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
 
-  /* ---- 자동 재생 데모 커서 ---- */
+  /* ---- 자동 재생 데모 커서 (실제 마우스 포인터 모양) ---- */
   .demo-cursor {
-    position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
-    background: rgba(20,20,20,0.86); box-shadow: 0 0 0 4px rgba(20,20,20,0.13), 0 2px 6px rgba(0,0,0,0.25);
+    position: absolute; width: 18px; height: 24px; transform-origin: 0 0;
+    background: #20242c;
+    clip-path: polygon(0% 0%, 0% 66.7%, 22% 52%, 39% 79%, 53% 75%, 36% 48%, 67% 48%);
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
     pointer-events: none; z-index: 60; opacity: 0;
     transition: left 0.56s cubic-bezier(0.4,0,0.2,1), top 0.56s cubic-bezier(0.4,0,0.2,1), opacity 0.2s ease;
   }
-  .demo-cursor.active { opacity: 1; }
-  .demo-cursor.clicking { animation: demoClickPulse 0.4s ease; }
+  .demo-cursor.active { opacity: 1; animation: demoCursorBlink 1.1s ease-in-out infinite; }
+  .demo-cursor.active.clicking { animation: demoCursorBlink 1.1s ease-in-out infinite, demoClickPulse 0.4s ease; }
+  @keyframes demoCursorBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
   @keyframes demoClickPulse {
     0% { transform: scale(1); }
-    35% { transform: scale(0.6); box-shadow: 0 0 0 11px rgba(20,20,20,0.11), 0 2px 6px rgba(0,0,0,0.25); }
+    35% { transform: scale(0.72); }
     100% { transform: scale(1); }
   }
   .demo-badge {
