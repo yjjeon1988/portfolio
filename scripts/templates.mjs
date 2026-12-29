@@ -71,10 +71,10 @@ export function renderDetailBody(f, base) {
   let body = '';
   if (f.kind === 'shots') {
     body = '<div class="shots">' + atsShots.map((s) =>
-      `<div><div class="shot-frame"><img src="${esc(base + s.src)}" alt="${esc(s.cap.replace(/<[^>]+>/g, ''))}" loading="lazy"></div><div class="shot-cap">${s.cap}</div></div>`
+      `<div><div class="shot-cap">${s.cap}</div><div class="shot-frame"><img src="${esc(base + s.src)}" alt="${esc(s.cap.replace(/<[^>]+>/g, ''))}" loading="lazy"></div></div>`
     ).join('') + '</div>';
   } else if (f.kind === 'shot1') {
-    body = `<div class="shot-frame"><img src="${esc(base + f.src)}" alt="${esc(f.cap)}" loading="lazy"></div><div class="shot-cap">${esc(f.cap)}</div>`;
+    body = `<div class="shot-cap">${esc(f.cap)}</div><div class="shot-frame"><img src="${esc(base + f.src)}" alt="${esc(f.cap)}" loading="lazy"></div>`;
   } else if (f.kind === 'html') {
     body = '<div class="live-demo-label">라이브 데모 미리보기 (예시 구조)</div>' +
       '<div class="shot-frame">' + chrome('app.company.internal/' + f.id) + f.build() + '</div>';

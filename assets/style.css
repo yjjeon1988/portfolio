@@ -135,7 +135,7 @@
 
   .shot-frame { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08), 0 22px 46px -22px rgba(0,0,0,0.5); border: 1px solid rgba(0,0,0,0.1); background: #fff; margin-bottom: 18px; }
   .shots { display: grid; gap: 26px; margin-bottom: 8px; }
-  .shot-cap { font-size: 0.86rem; color: var(--ink-muted); margin-top: 9px; }
+  .shot-cap { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 9px; }
   .shot-cap b { color: var(--ink); font-weight: 600; }
 
   .howto { margin-top: 20px; }
