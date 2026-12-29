@@ -5,6 +5,12 @@
   var END_PAUSE = 2600;
 
   var SCRIPTS = {
+    '01': [
+      { sel: '[data-reveal="ats-ai"]', wait: 1800 },
+      { sel: '[data-tabgroup="ats-demo"][data-tab="overview"]', wait: 1600 },
+      { sel: '[data-tabgroup="ats-demo"][data-tab="analysis"]', wait: 1600 },
+      { sel: '[data-tabgroup="ats-demo"][data-tab="funnel"]', wait: 1800 }
+    ],
     '02': [
       { sel: '[data-tabgroup="perf-view"][data-tab="goal"]', wait: 1600 },
       { sel: '[data-tabgroup="perf-view"][data-tab="checkin"]', wait: 1600 }
@@ -70,10 +76,12 @@
       { sel: '[data-tabgroup="stock"][data-tab="funding"]', wait: 1200 },
       { sel: '[data-tabgroup="stock"][data-tab="options"]', wait: 1200 },
       { sel: '[data-tabgroup="stock"][data-tab="governance"]', wait: 1200 },
-      { sel: '[data-tabgroup="stock"][data-tab="ledger"]', wait: 1200 },
+      { sel: '[data-tabgroup="stock"][data-tab="ledger"]', wait: 900 },
+      { sel: '[data-reveal="stock-ledger-doc"]', wait: 1400 },
       { sel: '[data-tabgroup="stock"][data-tab="trades"]', wait: 1200 },
       { sel: '[data-tabgroup="stock"][data-tab="simulator"]', wait: 1000 },
-      { sel: '[data-sim-field="invest"]', type: 'value', value: '90', wait: 1500 },
+      { sel: '[data-sim-field="invest"]', type: 'value', value: '90', wait: 1000 },
+      { sel: '[data-sim-field="premoney"]', type: 'value', value: '260', wait: 1500 },
       { sel: '[data-tabgroup="stock"][data-tab="legal"]', wait: 1200 },
       { sel: '[data-tabgroup="stock-qa"][data-tab="preemptive"]', wait: 1200 },
       { sel: '[data-tabgroup="stock-qa"][data-tab="board"]', wait: 1200 },

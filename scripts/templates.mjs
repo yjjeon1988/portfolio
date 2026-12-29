@@ -73,6 +73,10 @@ export function renderDetailBody(f, base) {
   } else if (f.kind === 'slack') {
     body = '<div style="max-width:480px;">' + f.slack() + '</div>';
   }
+  if (f.liveDemo) {
+    body += '<div class="live-demo-label">라이브 데모 미리보기</div>' +
+      '<div class="shot-frame">' + chrome('app.company.internal/' + f.id) + f.liveDemo() + '</div>';
+  }
   return `<div class="feature" id="p${f.id}">` +
     `<div class="f-eyebrow"><span class="mono">${f.id} · ${esc(f.name)}</span>` +
     (f.group ? `<span class="grp">${esc(f.group)}</span>` : '') +

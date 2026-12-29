@@ -119,6 +119,7 @@
 
   .howto { margin-top: 20px; }
   .howto-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 8px; }
+  .live-demo-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin: 22px 0 10px; }
   .howto ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
   .howto li { font-size: 0.92rem; color: var(--ink-muted); padding-left: 24px; position: relative; }
   .howto li b { color: var(--ink); font-weight: 600; }

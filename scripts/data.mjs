@@ -393,8 +393,11 @@
     ];
     var ledgerPanel = '<div data-tabgroup="stock" data-panel="ledger" hidden>' +
       '<div class="rs-card"><div class="ch">이벤트 원장 <span style="color:#9ca3af;font-weight:400;">최신순 · 모든 변동사항이 자동으로 재계산돼요</span></div>' +
-        ledgerEvents.map(function (e) {
-          return '<div class="ledger-item"><div class="ld">' + e[0] + '</div><div class="lc"><span class="ledger-tag" style="background:' + e[3] + ';color:' + e[2] + '">' + e[1] + '</span><b>' + e[4] + '</b><div style="color:#9ca3af;">' + e[5] + '</div></div></div>';
+        ledgerEvents.map(function (e, idx) {
+          var doc = idx === 0 ?
+            '<button class="rs-pill-btn" data-reveal="stock-ledger-doc" style="margin-top:6px;font-size:0.68rem;padding:3px 8px;">📎 관련 문서 보기</button>' +
+            '<div data-revealitem="stock-ledger-doc" hidden style="margin-top:6px;font-size:0.72rem;color:#6b7280;">행사신청서_한소율_2026-12-24.pdf · 이사회 승인 2026-09-10</div>' : '';
+          return '<div class="ledger-item"><div class="ld">' + e[0] + '</div><div class="lc"><span class="ledger-tag" style="background:' + e[3] + ';color:' + e[2] + '">' + e[1] + '</span><b>' + e[4] + '</b><div style="color:#9ca3af;">' + e[5] + '</div>' + doc + '</div></div>';
         }).join('') +
       '</div></div>';
 
@@ -447,6 +450,56 @@
       '</div></div>';
   }
 
+  /* ========== 01 채용 ATS 라이브 데모 미리보기 (위 스크린샷은 실제 화면, 아래는 탭 동작 재현) ========== */
+  export function screenATSDemo() {
+    var acc = "#4f46e5";
+    var tabs = [["funnel", "채용 퍼널"], ["overview", "전체 현황"], ["analysis", "채용 분석"]];
+    var tabsHtml = '<div class="rs-tabs">' + tabs.map(function (t, i) {
+      return '<span class="' + (i === 0 ? 'on' : '') + '" data-tabgroup="ats-demo" data-tab="' + t[0] + '">' + t[1] + '</span>';
+    }).join('') + '</div>';
+
+    function card(name, exp, tag, tagColor, extra) {
+      return '<div class="rs-card" style="padding:10px 12px;margin:0 0 8px;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;"><b style="font-size:0.82rem;">' + name + '</b>' +
+        (tag ? '<span class="rs-pill" style="background:' + tagColor + '1a;color:' + tagColor + ';">' + tag + '</span>' : '') + '</div>' +
+        '<div style="font-size:0.74rem;color:#9ca3af;">' + exp + '</div>' + (extra || '') +
+        '</div>';
+    }
+
+    var funnelPanel = '<div data-tabgroup="ats-demo" data-panel="funnel">' +
+      '<div style="display:flex;gap:10px;overflow-x:auto;">' +
+      ['서류접수', '서류검토', '1차면접', '2차면접', '처우협의'].map(function (col, i) {
+        var cards = '';
+        if (i === 0) cards = card('한지민', '경력 3년', null, '');
+        if (i === 1) cards = card('오재현', '경력 6년', '검토중', '#2563eb',
+          '<button class="rs-pill-btn" data-reveal="ats-ai" style="margin-top:6px;font-size:0.68rem;padding:3px 8px;">🤖 AI 서류검토 보기</button>' +
+          '<div data-revealitem="ats-ai" hidden style="margin-top:6px;font-size:0.7rem;color:#059669;background:#ecfdf5;border-radius:6px;padding:6px 8px;">✅ 추천 3/4 · B2B SaaS 0→1 경험, Next.js·Postgres 인프라 전반</div>');
+        if (i === 2) cards = card('윤소희', '경력 5년', '추천', '#059669') + card('백승호', '경력 4년', '추천', '#059669');
+        return '<div style="flex:1;min-width:150px;"><div style="font-size:0.72rem;font-weight:700;color:#6b7280;margin-bottom:6px;">' + col + '</div>' + (cards || '<div style="font-size:0.7rem;color:#d1d5db;">—</div>') + '</div>';
+      }).join('') +
+      '</div></div>';
+
+    var overviewPanel = '<div data-tabgroup="ats-demo" data-panel="overview" hidden>' +
+      '<div class="rs-stats">' +
+        '<div class="rs-stat accent"><b>14</b><span>전체 지원자</span></div>' +
+        '<div class="rs-stat"><b>1</b><span>최종합격</span></div>' +
+      '</div>' +
+      '<div class="rs-card">' + bar('지원→검토', 79, '#4f46e5') + bar('검토→면접', 64, '#059669') + bar('면접→합격', 50, '#d97706') + '</div>' +
+      '</div>';
+
+    var analysisPanel = '<div data-tabgroup="ats-demo" data-panel="analysis" hidden>' +
+      '<div class="rs-stats">' +
+        '<div class="rs-stat accent"><b>5</b><span>전체 지원</span></div>' +
+        '<div class="rs-stat"><b>80%</b><span>서류검토 진입</span></div>' +
+        '<div class="rs-stat"><b>60%</b><span>면접 진입</span></div>' +
+        '<div class="rs-stat"><b>20%</b><span>최종합격</span></div>' +
+      '</div></div>';
+
+    return '<div class="rs" style="--acc:' + acc + '">' +
+      '<div class="rs-head" style="background:linear-gradient(120deg,#312e81,#4f46e5);"><h4><span class="pulse"></span>채용 ATS</h4><div class="sub">Founding Engineer · 실시간 반영</div></div>' +
+      tabsHtml + '<div class="rs-body">' + funnelPanel + overviewPanel + analysisPanel + '</div></div>';
+  }
+
   export function slackMsg(who, avatarBg, avatarText, time, bodyHtml) {
     return '<div class="slk-msg"><div class="slk-av" style="background:' + avatarBg + '">' + esc(avatarText) + '</div><div class="slk-msg-body"><div class="slk-who">' + esc(who) + '<span class="slk-time">' + esc(time) + '</span></div><div class="slk-text">' + bodyHtml + '</div></div></div>';
   }
@@ -459,6 +512,7 @@
       stack: ["Next.js","Claude API","Google Calendar","Vercel"],
       howto: ["포지션을 열면 <b>칸반 보드</b>로 지원자 단계가 바로 보여요","서류가 들어오면 <b>AI 서류검토</b>가 직무 기준으로 먼저 걸러줘요","합격 통보까지 전부 <b>이메일 템플릿</b>으로 한 번에 발송해요"],
       kind: "shots",
+      liveDemo: screenATSDemo,
     },
     {
       id: "02", name: "성과 관리 (피컬허브)", real: true, ai: false, group: "피컬허브",
