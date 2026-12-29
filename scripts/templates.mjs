@@ -35,13 +35,25 @@ export function sideNav(activeId, base) {
 
 export function siteFooter() {
   return `<footer class="site" id="contact">
+    <div class="link-cards">
+      <a class="link-card" href="https://recruit-yjcompany.vercel.app" target="_blank" rel="noopener">
+        <span class="lc-domain">recruit-yjcompany.vercel.app</span>
+        <span class="lc-title">업무 허브 데모 ↗</span>
+        <span class="lc-desc">지원자 관리부터 AI 서류검토까지, 실제 운영 중인 채용 업무 허브예요.</span>
+      </a>
+      <a class="link-card" href="https://yjjeon1988.github.io/library" target="_blank" rel="noopener">
+        <span class="lc-domain">yjjeon1988.github.io</span>
+        <span class="lc-title">나의 서재 ↗</span>
+        <span class="lc-desc">읽은 만큼 넓어지고, 사유한 만큼 깊어진다 — 개인 독서 기록이에요.</span>
+      </a>
+      <a class="link-card" href="https://github.com/yjjeon1988" target="_blank" rel="noopener">
+        <span class="lc-domain">github.com</span>
+        <span class="lc-title">yjjeon1988 ↗</span>
+        <span class="lc-desc">포트폴리오·업무 허브 소스코드가 있는 GitHub예요.</span>
+      </a>
+    </div>
     <div class="row">
-      <div class="links">
-        <a href="https://recruit-yjcompany.vercel.app" target="_blank" rel="noopener">업무 허브 데모 ↗</a>
-        <a href="https://yjjeon1988.github.io/library" target="_blank" rel="noopener">나의 서재 ↗</a>
-        <a href="https://github.com/yjjeon1988" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="mailto:keikenchi@naver.com">keikenchi@naver.com</a>
-      </div>
+      <a class="mono" style="font-size:0.86rem; color:var(--ink);" href="mailto:keikenchi@naver.com">keikenchi@naver.com</a>
       <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);">전영재 · People Operations</div>
     </div>
     <p class="fine">채용 ATS·도서봇 화면은 실제 제품의 데모/운영 화면(가상 데이터로 시딩됨)을 그대로 캡처한 거예요. 그 외 화면은 실제 소스 코드의 레이아웃·색상·용어를 그대로 재현하되 가상의 이름·수치로 다시 구성했고, 실제 회사 데이터를 포함하지 않아요.</p>
