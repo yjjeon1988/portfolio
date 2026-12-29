@@ -56,7 +56,6 @@ export function siteFooter() {
       <a class="mono" style="font-size:0.86rem; color:var(--ink);" href="mailto:keikenchi@naver.com">keikenchi@naver.com</a>
       <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);">전영재 · People Operations</div>
     </div>
-    <p class="fine">채용 ATS·도서봇 화면은 실제 제품의 데모/운영 화면(가상 데이터로 시딩됨)을 그대로 캡처한 거예요. 그 외 화면은 실제 소스 코드의 레이아웃·색상·용어를 그대로 재현하되 가상의 이름·수치로 다시 구성했고, 실제 회사 데이터를 포함하지 않아요.</p>
   </footer>`;
 }
 
