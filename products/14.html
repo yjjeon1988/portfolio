@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="전체 시스템 상태를 매일 점검하고, 문제가 생기면 사람보다 먼저 알아채요.">
+<title>관제봇 — 전영재 AX 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../index.html">전영재<span class="dim">· AX 아카이브</span></a>
+    <nav class="toc">
+      <a href="../index.html#menu">제품</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<nav class="side-nav" aria-label="제품 목록"><a href="../products/01.html" data-id="p01"><span class="mono">01</span>채용 ATS (피컬허브)</a><a href="../products/02.html" data-id="p02"><span class="mono">02</span>성과 관리 (피컬허브)</a><a href="../products/03.html" data-id="p03"><span class="mono">03</span>인사 대시보드 (HRIS)</a><a href="../products/04.html" data-id="p04"><span class="mono">04</span>근태 대시보드</a><a href="../products/05.html" data-id="p05"><span class="mono">05</span>결재봇</a><a href="../products/06.html" data-id="p06"><span class="mono">06</span>계약봇</a><a href="../products/07.html" data-id="p07"><span class="mono">07</span>인감봇</a><a href="../products/08.html" data-id="p08"><span class="mono">08</span>자산 대시보드</a><a href="../products/09.html" data-id="p09"><span class="mono">09</span>도서봇 (아이오브러리)</a><a href="../products/10.html" data-id="p10"><span class="mono">10</span>비서봇</a><a href="../products/11.html" data-id="p11"><span class="mono">11</span>전표봇</a><a href="../products/12.html" data-id="p12"><span class="mono">12</span>주식 대시보드</a><a href="../products/13.html" data-id="p13"><span class="mono">13</span>교육 대시보드</a><a href="../products/14.html" data-id="p14" class="active"><span class="mono">14</span>관제봇</a></nav>
+<main class="wrap">
+  <a class="back-link" href="../index.html">← 전체 목록</a>
+  <div class="feature" id="p14"><div class="f-eyebrow"><span class="mono">14 · 관제봇</span><span class="real">실제 화면/실제 포맷</span></div><h3 class="f-title">봇이 13개가 되니, 감시하는 봇도 필요했어요</h3><p class="f-sub">전체 시스템 상태를 매일 점검하고, 문제가 생기면 사람보다 먼저 알아채요.</p><div class="stack-tags"><span>Google Apps Script</span><span>Slack API</span></div><div class="live-demo-label">라이브 데모 미리보기 (예시 구조)</div><div style="max-width:480px;"><div class="slk-card-real"><div class="slk-real-top">💬 #관제봇</div><div class="slk-thread"><div class="slk-msg"><div class="slk-av" style="background:#2F7A7A">봇</div><div class="slk-msg-body"><div class="slk-who">관제봇<span class="slk-time">오전 9:00</span></div><div class="slk-text"><div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;"><div class="slk-real-sec">📅 12/24(목) 봇 상태 점검</div><div class="slk-real-ctx">👥 점검 대상 <b>13개 봇</b></div><div class="slk-real-sec">🟢 전체 정상</div><div class="slk-real-ctx">채용ATS·성과관리·HRIS·근태·결재·계약·인감·자산·주식·전표·도서·비서·교육</div></div><div class="slk-real-react"><span>✅ 점검 완료</span></div></div></div></div><div class="slk-reveal-row"><button class="slk-reveal-btn" data-reveal="mon13" data-reveal-done="시나리오 확인 완료 ✓">⚠ 만약 장애가 발생하면? →</button></div><div data-revealitem="mon13" hidden><div class="slk-msg"><div class="slk-av" style="background:#b91c1c">봇</div><div class="slk-msg-body"><div class="slk-who">관제봇<span class="slk-time">오후 2:02</span></div><div class="slk-text"><div class="slk-real-bar" style="border-color:#dc2626;margin-top:4px;background:#fef2f2;"><div class="slk-real-sec" style="color:#b91c1c;">🔴 결재봇 응답 없음</div><div class="slk-real-ctx">3회 재시도 실패 · 담당자에게 즉시 알림 전송</div></div></div></div></div><div class="slk-msg"><div class="slk-av" style="background:#15803d">봇</div><div class="slk-msg-body"><div class="slk-who">관제봇<span class="slk-time">오후 2:06</span></div><div class="slk-text"><div class="slk-real-bar" style="border-color:#16a34a;margin-top:4px;background:#f0fdf4;"><div class="slk-real-sec" style="color:#15803d;">🟢 결재봇 정상화 확인</div><div class="slk-real-ctx">자동 재시작 성공 · 같은 스레드에 이어서 기록돼요</div></div></div></div></div></div></div></div></div><div class="howto"><div class="howto-label">사용 방법</div><ol><li><span class="num">1</span>매일 아침 전체 봇 상태를 자동으로 점검해요</li><li><span class="num">2</span>이상이 생기면 즉시 경고 알림이 가요</li><li><span class="num">3</span>복구되면 같은 스레드에 정상화 알림이 달려요</li></ol></div></div>
+  <div class="pager"><a class="pager-link prev" data-id="13" href="13.html">← 13 · 교육 대시보드</a><a class="pager-link all" data-action="close" href="../index.html#menu">전체 목록</a><span></span></div>
+  <footer class="site" id="contact">
+    <div class="link-cards">
+      <a class="link-card" href="https://recruit-yjcompany.vercel.app/login" target="_blank" rel="noopener">
+        <span class="lc-domain">recruit-yjcompany.vercel.app</span>
+        <span class="lc-title">업무 허브 데모 ↗</span>
+        <span class="lc-desc">지원자 관리부터 AI 서류검토까지, 실제 운영 중인 채용 업무 허브예요.</span>
+      </a>
+      <a class="link-card" href="https://yjjeon1988.github.io/library" target="_blank" rel="noopener">
+        <span class="lc-domain">yjjeon1988.github.io</span>
+        <span class="lc-title">나의 서재 ↗</span>
+        <span class="lc-desc">읽은 만큼 넓어지고, 사유한 만큼 깊어진다 — 개인 독서 기록이에요.</span>
+      </a>
+      <a class="link-card" href="https://github.com/yjjeon1988" target="_blank" rel="noopener">
+        <span class="lc-domain">github.com</span>
+        <span class="lc-title">yjjeon1988 ↗</span>
+        <span class="lc-desc">포트폴리오·업무 허브 소스코드가 있는 GitHub예요.</span>
+      </a>
+    </div>
+    <div class="row">
+      <a class="mono" style="font-size:0.86rem; color:var(--ink);" href="mailto:keikenchi@naver.com">keikenchi@naver.com</a>
+      <div class="mono" style="font-size:0.82rem; color:var(--ink-muted);">전영재 · People Operations</div>
+    </div>
+  </footer>
+</main>
+
+<script src="../assets/interactive.js" defer></script>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/reveal.js" defer></script>
+</body>
+</html>

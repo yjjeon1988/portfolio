@@ -504,6 +504,86 @@
     return '<div class="slk-msg"><div class="slk-av" style="background:' + avatarBg + '">' + esc(avatarText) + '</div><div class="slk-msg-body"><div class="slk-who">' + esc(who) + '<span class="slk-time">' + esc(time) + '</span></div><div class="slk-text">' + bodyHtml + '</div></div></div>';
   }
 
+  /* ========== 13 교육 대시보드 (real-derived) ========== */
+  export function screenEduDemo() {
+    var acc = "#7c3aed";
+    var tabs = [["mine", "내 교육"], ["status", "이수 현황"], ["notif", "알림"], ["evidence", "증빙 자료"]];
+    var tabsHtml = '<div class="rs-tabs">' + tabs.map(function (t, i) {
+      return '<span class="' + (i === 0 ? 'on' : '') + '" data-tabgroup="edu" data-tab="' + t[0] + '">' + t[1] + '</span>';
+    }).join('') + '</div>';
+
+    function eduCard(name, tagType, pct, color, note, extra) {
+      return '<div class="rs-card" style="margin-bottom:8px;"><div class="ch">' + name +
+        '<span style="color:#9ca3af;font-weight:400;">' + tagType + '</span></div>' +
+        bar(note, pct, color) + (extra || '') + '</div>';
+    }
+
+    var minePanel = '<div data-tabgroup="edu" data-panel="mine">' +
+      '<div class="rs-stats">' +
+        '<div class="rs-stat accent"><b>1/3</b><span>필수교육 이수</span></div>' +
+        '<div class="rs-stat"><b>72<small>%</small></b><span>우리 팀 이수율</span></div>' +
+      '</div>' +
+      eduCard('정보보호 교육', '법정의무 · 이수 완료', 100, '#059669', '진행률') +
+      eduCard('성희롱 예방교육', '법정의무 · 진행중', 60, '#d97706', '진행률',
+        '<button class="rs-pill-btn" data-reveal="edu-steps" style="margin-top:8px;font-size:0.7rem;padding:4px 9px;">4단계 보기</button>' +
+        '<div data-revealitem="edu-steps" hidden style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;font-size:0.68rem;">' +
+          '<span class="rs-pill" style="background:#ecfdf5;color:#059669;">✓ 영상 시청</span>' +
+          '<span class="rs-pill" style="background:#ecfdf5;color:#059669;">✓ 퀴즈</span>' +
+          '<span class="rs-pill" style="background:#fffbeb;color:#d97706;">설문 진행중</span>' +
+          '<span class="rs-pill" style="background:#f3f4f6;color:#9ca3af;">이수증</span>' +
+        '</div>') +
+      eduCard('장애인 인식개선 교육', '법정의무 · 시작 전', 0, '#9ca3af', '진행률') +
+      eduCard('블록체인 보안 실무', '자유학습 · Claude AI 튜터 Q&A', 0, '#7c3aed', '마감 없음') +
+      '</div>';
+
+    var statusRows = [
+      ["한소율", "개발", "이수", "100%", "2026-12-02"],
+      ["오지안", "마케팅", "이수", "100%", "2026-12-05"],
+      ["김민재", "디자인", "진행중", "60%", "-"],
+      ["박지후", "운영", "미이수", "0%", "-"],
+      ["백승호", "세일즈", "이수", "100%", "2026-12-10"],
+      ["윤소희", "개발", "진행중", "25%", "-"],
+    ];
+    var statusPanel = '<div data-tabgroup="edu" data-panel="status" hidden>' +
+      '<div class="rs-stats">' +
+        '<div class="rs-stat accent"><b>86<small>%</small></b><span>전체 이수율</span></div>' +
+        '<div class="rs-stat" style="background:#fff7ed"><b style="color:#d97706">18<small>건</small></b><span>미이수 (3개 교육)</span></div>' +
+        '<div class="rs-stat"><b>4</b><span>진행 교육</span></div>' +
+        '<div class="rs-stat" style="background:#fff7ed"><b style="color:#d97706">D-9</b><span>이수 마감 2026-01-07</span></div>' +
+      '</div>' +
+      '<div class="rs-filterbar"><div class="rs-seg" style="--acc:' + acc + '">' +
+        '<span class="on" data-filtergroup="edu-status" data-filter="all">전체</span>' +
+        '<span data-filtergroup="edu-status" data-filter="이수">이수</span>' +
+        '<span data-filtergroup="edu-status" data-filter="미이수">미이수</span>' +
+      '</div></div>' +
+      '<div class="rs-card" style="padding:0;"><table class="rs-t"><thead><tr><th>이름</th><th>소속</th><th>상태</th><th>진행률</th><th>이수일</th></tr></thead><tbody>' +
+      statusRows.map(function (r) {
+        var filterVal = r[2] === '이수' ? '이수' : '미이수';
+        return '<tr data-filterrow="edu-status" data-filterval="' + filterVal + '"><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="mono">' + r[3] + '</td><td class="mono">' + r[4] + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div></div>';
+
+    var notifPanel = '<div data-tabgroup="edu" data-panel="notif" hidden>' +
+      '<div class="rs-card"><div class="ch">자동 독려 설정</div>' +
+        '<label class="rs-toggle"><input type="checkbox" checked><span class="rs-toggle-track" style="--acc:' + acc + '"></span>미이수자에게 D-7 자동 안내 DM</label>' +
+        '<label class="rs-toggle"><input type="checkbox"><span class="rs-toggle-track" style="--acc:' + acc + '"></span>이수 마감 D-1, 관리자에게 요약 전달<span class="rs-toggle-sub">선택</span></label>' +
+      '</div></div>';
+
+    var evidencePanel = '<div data-tabgroup="edu" data-panel="evidence" hidden>' +
+      '<div class="rs-grid2">' +
+        '<div class="rs-card"><div class="ch">명단 내려받기</div><div style="font-size:0.8rem;color:#6b7280;">엑셀에서 바로 열리는 CSV로 저장돼요.</div></div>' +
+        '<div class="rs-card"><div class="ch">이수증 일괄 다운로드</div><div style="font-size:0.8rem;color:#6b7280;">발급된 이수증 PDF를 압축파일로 한 번에 받아요.</div></div>' +
+      '</div>' +
+      '<div class="rs-card" style="margin-top:14px;"><div class="ch">감사 대응 문서</div>' +
+        '<button class="rs-pill-btn" data-reveal="edu-audit" style="margin-top:6px;">📄 감사 대응 문서 생성</button>' +
+        '<div data-revealitem="edu-audit" hidden style="margin-top:8px;font-size:0.76rem;color:#059669;background:#ecfdf5;border-radius:6px;padding:8px 10px;">✅ 2026년 법정의무교육 이수현황 보고서.pdf 생성 완료 · 대상 128명 · 이수율 86%</div>' +
+      '</div></div>';
+
+    return '<div class="rs" style="--acc:' + acc + '">' +
+      '<div class="rs-head" style="background:linear-gradient(120deg,#4c1d95,#7c3aed);"><h4><span class="pulse"></span>🎓 교육 대시보드</h4><div class="sub">법정의무교육 · 2026년</div></div>' +
+      tabsHtml + '<div class="rs-body">' + minePanel + statusPanel + notifPanel + evidencePanel + '</div></div>';
+  }
+
   export var registry = [
     {
       id: "01", name: "채용 ATS (피컬허브)", real: true, ai: true, group: "피컬허브",
@@ -655,8 +735,16 @@
       kind: "html", build: screenStock,
     },
     {
-      id: "13", name: "관제봇", real: true, ai: false,
-      title: "봇이 12개가 되니, 감시하는 봇도 필요했어요",
+      id: "13", name: "교육 대시보드", real: true, ai: true,
+      title: "법정의무교육, 누가 안 들었는지 한눈에 보여요",
+      sub: "영상·퀴즈·설문 4단계로 이수를 관리하고, 미이수자에게는 자동으로 안내 DM을 보내요.",
+      stack: ["Google Apps Script","Claude API","Slack"],
+      howto: ["교육이 열리면 영상 시청 → 퀴즈 → 설문 → 이수증 발급 순서로 진행돼요","관리자 화면에서 이수율과 미이수자를 실시간으로 확인해요","미이수자에게는 마감 전 자동으로 안내 DM이 가요"],
+      kind: "html", build: screenEduDemo,
+    },
+    {
+      id: "14", name: "관제봇", real: true, ai: false,
+      title: "봇이 13개가 되니, 감시하는 봇도 필요했어요",
       sub: "전체 시스템 상태를 매일 점검하고, 문제가 생기면 사람보다 먼저 알아채요.",
       stack: ["Google Apps Script","Slack API"],
       howto: ["매일 아침 전체 봇 상태를 자동으로 점검해요","이상이 생기면 즉시 경고 알림이 가요","복구되면 같은 스레드에 정상화 알림이 달려요"],
@@ -665,9 +753,9 @@
         var daily = slackMsg("관제봇", "#2F7A7A", "봇", "오전 9:00",
           '<div class="slk-real-bar" style="border-color:#2F7A7A;margin-top:4px;">' +
             '<div class="slk-real-sec">📅 12/24(목) 봇 상태 점검</div>' +
-            '<div class="slk-real-ctx">👥 점검 대상 <b>12개 봇</b></div>' +
+            '<div class="slk-real-ctx">👥 점검 대상 <b>13개 봇</b></div>' +
             '<div class="slk-real-sec">🟢 전체 정상</div>' +
-            '<div class="slk-real-ctx">채용ATS·성과관리·HRIS·근태·결재·계약·인감·자산·주식·전표·도서·비서</div>' +
+            '<div class="slk-real-ctx">채용ATS·성과관리·HRIS·근태·결재·계약·인감·자산·주식·전표·도서·비서·교육</div>' +
           '</div>' +
           '<div class="slk-real-react"><span>✅ 점검 완료</span></div>');
         var incident = '<div data-revealitem="mon13" hidden>' +

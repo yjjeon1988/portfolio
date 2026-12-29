@@ -88,6 +88,17 @@
       { sel: '[data-tabgroup="stock-qa"][data-tab="drag"]', wait: 1600 }
     ],
     '13': [
+      { sel: '[data-reveal="edu-steps"]', wait: 1600 },
+      { sel: '[data-tabgroup="edu"][data-tab="status"]', wait: 900 },
+      { sel: '[data-filtergroup="edu-status"][data-filter="미이수"]', wait: 1200 },
+      { sel: '[data-filtergroup="edu-status"][data-filter="all"]', wait: 900 },
+      { sel: '[data-tabgroup="edu"][data-tab="notif"]', wait: 900 },
+      { sel: '[data-tabgroup="edu"][data-panel="notif"] label.rs-toggle:nth-of-type(2) .rs-toggle-track', wait: 1100 },
+      { sel: '[data-tabgroup="edu"][data-tab="evidence"]', wait: 900 },
+      { sel: '[data-reveal="edu-audit"]', wait: 1800 },
+      { sel: '[data-tabgroup="edu"][data-tab="mine"]', wait: 1600 }
+    ],
+    '14': [
       { sel: '[data-reveal="mon13"]', wait: 1700 },
       { sel: '[data-reveal="mon13"]', wait: 2200 }
     ]

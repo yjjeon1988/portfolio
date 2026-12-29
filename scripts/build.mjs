@@ -4,7 +4,7 @@ import { registry } from './data.mjs';
 import { pageShell, siteHeader, sideNav, siteFooter, renderDetailBody, renderMenuItem, pager, drawerShell } from './templates.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
-const DESC = 'People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만든 전영재의 AX 아카이브 — 사내 배포 13개 제품.';
+const DESC = 'People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만든 전영재의 AX 아카이브 — 사내 배포 14개 제품.';
 
 function write(path, content) {
   writeFileSync(path, content, 'utf8');
@@ -16,7 +16,7 @@ const indexBody = `${siteHeader('')}
 <main class="wrap">
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="eyebrow">사내 배포 · 13개 제품 운영 중</div>
+    <div class="eyebrow">사내 배포 · 14개 제품 운영 중</div>
     <h1 class="lede"><span class="accent">AX 아카이브</span></h1>
     <p class="sub">People Ops 실무자로 일하면서 반복되는 운영 업무를 직접 제품으로 만들었어요. (이름·수치는 가상데이터)</p>
   </section>
@@ -30,7 +30,7 @@ const indexBody = `${siteHeader('')}
   </section>
 
   <section id="menu">
-    <div class="section-head"><h2 class="section-title">제품 목록</h2><span class="section-count mono">01 – 13</span></div>
+    <div class="section-head"><h2 class="section-title">제품 목록</h2><span class="section-count mono">01 – 14</span></div>
     <div class="menu-list">
 ${registry.map(renderMenuItem).join('\n')}
     </div>
