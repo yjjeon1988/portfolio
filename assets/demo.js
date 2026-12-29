@@ -10,7 +10,10 @@
       { sel: '[data-tabgroup="perf-view"][data-tab="checkin"]', wait: 1600 }
     ],
     '03': [
-      { sel: '[data-tabgroup="hris"][data-tab="info"]', wait: 1300 },
+      { sel: '[data-tabgroup="hris"][data-tab="info"]', wait: 900 },
+      { sel: '[data-filtergroup="emp-type"][data-filter="정규직"]', wait: 1000 },
+      { sel: '[data-filtergroup="emp-type"][data-filter="계약직"]', wait: 1000 },
+      { sel: '[data-filtergroup="emp-type"][data-filter="all"]', wait: 900 },
       { sel: '[data-tabgroup="hris"][data-tab="trend"]', wait: 1300 },
       { sel: '[data-tabgroup="hris"][data-tab="hire"]', wait: 1300 },
       { sel: '[data-tabgroup="hris"][data-tab="org-in"]', wait: 1300 },
@@ -33,9 +36,11 @@
       ];
     },
     '06': [
-      { sel: '[data-tabgroup="contract"][data-tab="partner"]', wait: 1400 },
-      { sel: '[data-tabgroup="contract"][data-tab="template"]', wait: 1400 },
-      { sel: '[data-tabgroup="contract"][data-tab="notif"]', wait: 1400 },
+      { sel: '[data-tabgroup="contract"][data-tab="partner"]', wait: 1300 },
+      { sel: '[data-tabgroup="contract"][data-tab="template"]', wait: 1300 },
+      { sel: '[data-tabgroup="contract"][data-tab="notif"]', wait: 900 },
+      { sel: '[data-tabgroup="contract"][data-panel="notif"] label.rs-toggle:nth-of-type(3) .rs-toggle-track', wait: 1100 },
+      { sel: '[data-tabgroup="contract"][data-panel="notif"] label.rs-toggle:nth-of-type(3) .rs-toggle-track', wait: 1000 },
       { sel: '[data-tabgroup="contract"][data-tab="review"]', wait: 1600 }
     ],
     '07': [
@@ -44,11 +49,13 @@
       { sel: '[data-filtergroup="seal-doc"][data-filter="all"]', wait: 1600 }
     ],
     '08': [
-      { sel: '[data-filtergroup="asset-status"][data-filter="사용중"]', wait: 1300 },
-      { sel: '[data-filtergroup="asset-status"][data-filter="여분"]', wait: 1300 },
-      { sel: '[data-filtergroup="asset-status"][data-filter="매각·폐기"]', wait: 1300 },
-      { sel: '[data-filtergroup="asset-status"][data-filter="노후"]', wait: 1300 },
-      { sel: '[data-filtergroup="asset-status"][data-filter="all"]', wait: 1600 }
+      { sel: '[data-filtergroup="asset-status"][data-filter="사용중"]', wait: 1100 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="여분"]', wait: 1100 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="매각·폐기"]', wait: 1100 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="노후"]', wait: 1100 },
+      { sel: '[data-filtergroup="asset-status"][data-filter="all"]', wait: 900 },
+      { sel: '[data-search="asset"]', type: 'value', value: 'MacBook', wait: 1600 },
+      { sel: '[data-search="asset"]', type: 'value', value: '', wait: 1400 }
     ],
     '10': [
       { sel: '[data-disclosure="secretary-history"]', wait: 1800 },
