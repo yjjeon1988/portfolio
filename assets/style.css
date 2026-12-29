@@ -340,14 +340,14 @@
   }
   .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
   .drawer {
-    position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 94vw);
+    position: fixed; top: 0; right: 0; bottom: 0; width: clamp(min(760px, 94vw), 64vw, 1400px);
     background: var(--paper); box-shadow: -16px 0 48px rgba(0, 0, 0, 0.28);
     transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 51; overflow-y: auto; padding: 56px 44px 40px;
   }
   .drawer.open { transform: translateX(0); }
   .drawer-close {
-    position: fixed; top: 20px; right: calc(min(760px, 94vw) - 56px);
+    position: fixed; top: 20px; right: calc(clamp(min(760px, 94vw), 64vw, 1400px) - 56px);
     width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-strong);
     background: var(--paper-raised); color: var(--ink-muted); font-size: 1rem; line-height: 1;
     cursor: pointer; z-index: 52;
