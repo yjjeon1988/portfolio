@@ -36,7 +36,7 @@ export function sideNav(activeId, base) {
 export function siteFooter() {
   return `<footer class="site" id="contact">
     <div class="link-cards">
-      <a class="link-card" href="https://recruit-yjcompany.vercel.app" target="_blank" rel="noopener">
+      <a class="link-card" href="https://recruit-yjcompany.vercel.app/login" target="_blank" rel="noopener">
         <span class="lc-domain">recruit-yjcompany.vercel.app</span>
         <span class="lc-title">업무 허브 데모 ↗</span>
         <span class="lc-desc">지원자 관리부터 AI 서류검토까지, 실제 운영 중인 채용 업무 허브예요.</span>
